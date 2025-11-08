@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NOEXCUSES — Не завтра</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>NOEXCUSES</h1>
+        <p class="slogan">Не завтра. Сегодня.</p>
+      </div>
+
+      <div class="controls">
+        <button id="themeToggle" class="btn tiny">Тема</button>
+        <button id="notifyToggle" class="btn tiny">Уведомления</button>
+        <button id="exportBtn" class="btn tiny">Экспорт</button>
+        <label class="import-label btn tiny">
+          Импорт
+          <input id="importFile" type="file" accept="application/json" style="display:none"/>
+        </label>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="add-panel card">
+        <div class="add-row">
+          <input id="taskInput" placeholder="Что собираешься сделать?" maxlength="180" />
+          <select id="categorySelect">
+            <option value="want">Хочу</option>
+            <option value="need">Нужно</option>
+            <option value="later">Позже</option>
+          </select>
+
+          <input id="timeInput" type="datetime-local" title="Напомнить в определённое время (необязательно)"/>
+          <button id="addBtn" class="btn">Добавить</button>
+        </div>
+
+        <div class="meta">
+          <div class="quote" id="quote">«Делай сегодня — завтра уже будет поздно»</div>
+          <div class="progress-wrap">
+            <div class="progress-label">Прогресс</div>
+            <div class="progress">
+              <div id="progressBar" class="progress-inner" style="width: 0%"></div>
+            </div>
+            <div class="progress-percent" id="progressPercent">0%</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lists" id="boards">
+        <div class="list-column card" data-category="want">
+          <h3>Хочу</h3>
+          <div id="wantList" class="task-list" ondragover="event.preventDefault()"></div>
+        </div>
+
+        <div class="list-column card" data-category="need">
+          <h3>Нужно</h3>
+          <div id="needList" class="task-list" ondragover="event.preventDefault()"></div>
+        </div>
+
+        <div class="list-column card" data-category="later">
+          <h3>Позже</h3>
+          <div id="laterList" class="task-list" ondragover="event.preventDefault()"></div>
+        </div>
+
+        <div class="list-column card finished" data-category="done">
+          <h3>Завершено</h3>
+          <div id="doneList" class="task-list" ondragover="event.preventDefault()"></div>
+          <div class="finished-actions">
+            <button id="clearDone" class="btn tiny danger">Очистить завершённые</button>
+            <button id="restoreAll" class="btn tiny">Восстановить все</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings card">
+        <h3>Настройки уведомлений и поведения</h3>
+        <div class="settings-row">
+          <label>Проверять каждые
+            <input id="notifyInterval" type="number" min="1" max="1440" value="60" /> минут
+          </label>
+          <label><input id="bannerToggle" type="checkbox" checked /> Показывать внутренняя подсказка</label>
+          <label><input id="autoThemeToggle" type="checkbox" checked /> Авто-тема (по времени суток)</label>
+        </div>
+        <p class="hint">Браузерные уведомления работают, когда вы дали разрешение и страница открыта. Для уведомлений при закрытой вкладке нужен server push и подключение Service Worker (см. sw.js и инструкции в code).</p>
+      </section>
+    </main>
+
+    <div id="inpageNotify" class="inpage-notify hidden"></div>
+
+    <footer class="footer">
+      <div>NOEXCUSES — сделай это сегодня ✨</div>
+      <div class="credits">© <span id="year"></span> NOEXCUSES</div>
+    </footer>
+  </div>
+
+  <template id="taskTemplate">
+    <div class="task" draggable="true">
+      <div class="left">
+        <input class="chk" type="checkbox" />
+        <div class="text"></div>
+        <div class="meta"></div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn edit">✏️</button>
+        <button class="icon-btn time">⏰</button>
+        <button class="icon-btn share">🔗</button>
+        <button class="icon-btn del">🗑️</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

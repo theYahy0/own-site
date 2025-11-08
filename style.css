@@ -1,0 +1,87 @@
+:root{
+    --bg:#0f1115;
+    --card:#121417;
+    --muted:#9aa1aa;
+    --accent:#ff6b6b;
+    --accent-2:#7c5cff;
+    --glass: rgba(255,255,255,0.04);
+    --success:#39d98a;
+    --max-width:1100px;
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, Arial; background:linear-gradient(180deg,#0b0c0f 0%, #0f1115 100%); color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+  .app{max-width:var(--max-width);margin:18px auto;padding:12px}
+  
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+  .brand h1{margin:0;font-size:20px;letter-spacing:1px}
+  .brand .slogan{margin:0;font-size:12px;color:var(--muted)}
+  
+  .controls{display:flex;gap:8px;align-items:center}
+  
+  /* Buttons */
+  .btn{background:linear-gradient(90deg,var(--accent) 0%, var(--accent-2) 100%);border:none;color:white;padding:8px 12px;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px rgba(124,92,255,0.12);font-weight:600}
+  .btn.tiny{padding:6px 8px;font-size:13px;border-radius:8px}
+  .btn.danger{background:transparent;color:#ff7b7b;border:1px solid rgba(255,123,123,0.12)}
+  .import-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  
+  /* Cards */
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px;border-radius:14px;box-shadow: 0 6px 28px rgba(2,6,23,0.6);}
+  
+  .main{display:grid;grid-template-columns:1fr;gap:12px}
+  .add-panel .add-row{display:flex;gap:8px;align-items:center}
+  .add-row input[type="text"], .add-row input[type="datetime-local"], .add-row select{flex:1;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit}
+  .add-row input[type="datetime-local"]{max-width:230px}
+  .meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px}
+  .quote{flex:1;color:var(--muted);font-size:14px}
+  .progress-wrap{width:260px;display:flex;align-items:center;gap:8px}
+  .progress{flex:1;height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+  .progress-inner{height:100%;background:linear-gradient(90deg,var(--success), #7c5cff);width:0;transition:width .4s ease}
+  .progress-percent{min-width:36px;text-align:right;color:var(--muted);font-size:13px}
+  
+  .lists{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .list-column{min-height:140px;padding:12px}
+  .list-column h3{margin:0 0 8px 0;font-size:15px}
+  .task-list{display:flex;flex-direction:column;gap:8px;min-height:40px}
+  
+  /* task */
+  .task{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .task:active{transform:translateY(1px)}
+  .task.dragging{opacity:0.6;transform:scale(.99);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+  .task .left{display:flex;gap:10px;align-items:center;flex:1;min-width:0}
+  .task .left .chk{flex:0 0 auto}
+  .task .text{font-size:14px;white-space:normal;word-break:break-word;overflow:hidden}
+  .task .meta{color:var(--muted);font-size:12px;flex:0 0 auto;min-width:100px;text-align:right}
+  .task .actions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+  .icon-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
+  .icon-btn:hover{color:white;background:rgba(255,255,255,0.02)}
+  
+  .finished .task{opacity:0.75;border-style:dashed;color:var(--muted)}
+  
+  /* inpage notify */
+  .inpage-notify{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(124,92,255,0.18);z-index:999;display:flex;gap:10px;align-items:center}
+  .hidden{display:none}
+  
+  /* small screens */
+  @media (max-width:980px){
+    .lists{grid-template-columns:repeat(2,1fr)}
+    .progress-wrap{width:200px}
+  }
+  @media (max-width:560px){
+    .add-row{flex-direction:column;align-items:stretch}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .lists{grid-template-columns:1fr}
+    .progress-wrap{display:none}
+    .brand h1{font-size:18px}
+    .task .meta{display:none} /* компактно на телефоне */
+  }
+  
+  /* light theme */
+  .light body, .light :root{--bg:#f7f9fb;--card:#ffffff;--muted:#667085;--accent:#ff6b6b;--accent-2:#7c5cff;--glass:rgba(0,0,0,0.03);--success:#16a34a}
+  .light .card{box-shadow: 0 6px 22px rgba(2,6,23,0.04); color:#111827}
+  
